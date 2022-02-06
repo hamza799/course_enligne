@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>This is some really important detail</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" th:href="@{/css/materialize.css}" />
+    <link rel="stylesheet" th:href="@{/css/datatables.css}" />
+    
+    <!-- Compiled and minified CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+
+    <!-- Compiled and minified JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+         
+         
+         
+          <link rel="stylesheet" href=
+"https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/css/materialize.min.css">
+  
+    <link href=
+"https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script type="text/javascript" src=
+        "https://code.jquery.com/jquery-2.1.1.min.js">
+    </script>
+    <script src=
+"https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/js/materialize.min.js">
+    </script>
+    
+     <style>
+    
+/* custom scrollbar */
+::-webkit-scrollbar {
+  width: 20px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #d6dee1;
+  border-radius: 20px;
+  border: 6px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #a8bbbf;
+}   
+
+   </style>
+</head>
+<body th:style="'
+    
+  
+   background:url('+ @{/img/home.jpg} +');
+   background-repeat: no-repeat;
+  background-attachment: fixed;  
+  background-size: cover;'"
+ >
+
+
+   
+    <div  class="row">
+      
+      
+   
+      <div style="   position: absolute;
+    top: 70px;
+   " class="col s10 ">
+       </br></br></br></br>
+       <div id="cours" class="row">
+
+    
+   
+  
+    
+       
+    
+    
+  </div>
+      
+      </div>
+      
+      
+      <div class="col s2 "  >
+      
+      
+
+      </div>
+    </div>
+  
+  
+  
+        
+        
+        <!-- Modal Trigger -->
+  
+   
+      <div class="container input-field col s8">
+   <select id="idselectEnsei"   th:onchange="'javascript:getAllCoursByens();'">
+      <option value="" disabled selected>Choisir enseignant</option>
+      <option th:each="ensi,  rowStat: ${listensei}" th:value="${ensi.idensei}" th:text="'' + ${ensi.nom} + ' ' + ${ensi.prenon}"></option>
+      
+    </select>
+    <label>Select enseignant</label>
+  </div>
+ 
+        
+    <script>
+    
+   
+    document.addEventListener('DOMContentLoaded', function() {
+        var elems = document.querySelectorAll('select');
+        var instances = M.FormSelect.init(elems);
+      });
+    
+    
+    $(document).ready(function(){
+    	
+	    
+	    $('.modal').modal();
+	    getAllCoursByEnseignant();
+	    });
+	        
+        
+        
+    function makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+          result += characters.charAt(Math.floor(Math.random() * 
+     charactersLength));
+          
+          document.getElementById("icon_telephone").value = result;
+       }
+       return result;
+    }
+
+    console.log(makeid(5));
+    
+        
+        
+  
+  function getAllCoursByens(){
+    
+	  var p = $("#idselectEnsei option:selected").val();
+	
+  document.getElementById('cours').style.display = "block";
+ 
+   $.ajax({
+          type: "GET",
+          url: "/cours/"+"getAllCoursByens/"+p,
+          cache: false,
+          timeout: 600000,
+          success: function (data) {
+           console.log("SUCCESS : ", data)
+           
+           var  num = data.result;
+     
+ 
+           
+     var _html1 = "";
+     var _html1 = "";
+    if(num.length != 0 )
+    	{
+     for(var i = 0; i < num.length; i++){
+    	 
+     _html1 +="   <div class='col s3 m3'> "
+     
+     +" <div class='card '  >"
+     +"    <span class='card-title'></span>"
+     +"   <div class='card-image'>"
+     +"     <img src='/img/"+i+".jpg' >"
+     +"    <span class='card-title'>"+num[i].name+" </span>"
+          +"    <a class='btn-floating halfway-fab waves-effect waves-light red'><i class='material-icons'>add</i></a>"
+          +"  </div>"
+          +"  <div class='card-content ' >"
+          +"<p style='font-weight: bold;'> "+num[i].classe+"-"+num[i].matiere+"</p>" 
+          +"    <p  style='   height: 150px;  overflow: scroll;'>"+num[i].descriptionCours+"</p>"
+      
+          
+          +"  </div>"
+         
+          +"<div class='card sticky-action'>"
+          +"<div class='card-action'> "
+          +'<a  onclick="javascript:GoToCour(\''+ num[i].code+'\',\''+i+'\');">'
+          +"<i class='material-icons black-text  waves-effect waves-light  ' style='left : 80%; '>open_in_new</i> </a></div>"
+         
+          +"</div>"
+                  
+          +" </div>"
+       
+          +" </div>"
+          
+      
+     }
+    	}
+     
+     document.getElementById("cours").innerHTML = _html1;
+          },
+          error: function (e) {
+              alert("ERROR : ", e);
+          }
+      });
+  }
+        
+
+        function  GoToCour(id,i)
+        {
+        	
+        	 window.open("/cours/getCours/"+id+"/"+i,"_self");
+          
+          }
+          /////
+    </script>
+</body>
+<script th:src="@{/webjars/datatables/1.10.20/js/jquery.dataTables.js}"></script>
+<script th:src="@{/webjars/jquery/3.4.1/jquery.js}"></script>
+<script th:src="@{/script/datatables.js}"></script>
+<script th:src="@{/script/materialize.js}"></script>
+</html>
